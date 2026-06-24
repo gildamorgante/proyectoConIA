@@ -70,12 +70,64 @@ The landing page MUST include all of the following sections, in this exact order
 ![Sitio 1](./Imagenes/imagenPrincipal.png)
 
 ### Sitio 1 — Claude
+
+## Cabecera (1) y Hero section (2)
+
+![Sitio 1](./Imagenes/imagenClaudeconref1.png)
+
+## Descripción / Sobre Nosotros (3)
+
+![Sitio 1](./Imagenes/imagenClaudeconref2.png)
+
+## Sección de Servicios o Características principales (4)
+
+![Sitio 1](./Imagenes/imagenClaudeconref3.png)
+
+## Testimonios o Reseñas de clientes (5)
+
+![Sitio 1](./Imagenes/imagenClaudeconref4.png)
+
+## Formulario de contacto (Maquetado visual, no requiere funcionalidad backend) Pie de página (Footer) con enlaces a redes sociales (6 y 7)
+
+![Sitio 1](./Imagenes/imagenClaudeconref5.png)
+
+
+
+## Navegación simple por sitio
 ![Sitio 1](./Imagenes/imagenclaude.png)
 ![Sitio 1](./Imagenes/imagenclaude2.png)
 ![Sitio 1](./Imagenes/imagenclaude3.png)
 ![Sitio 1](./Imagenes/imagenclaude4.png)
 ![Sitio 1](./Imagenes/imagenclaude5.png)
 
+
+### Sitio 2 — Codex
+
+
+## Cabecera (1) y Hero section (2)
+
+![Sitio 2](./Imagenes/imagenCodexconref1.png)
+
+
+## Descripción / Sobre Nosotros (3)
+
+![Sitio 2](./Imagenes/imagenCodexconref2.png)
+
+
+## Sección de Servicios o Características principales (4)
+
+![Sitio 2](./Imagenes/imagenCodexconref3.png)
+
+## Testimonios o Reseñas de clientes (5)
+
+![Sitio 2](./Imagenes/imagenCodexconref4.png)
+
+## Formulario de contacto (Maquetado visual, no requiere funcionalidad backend) Pie de página (Footer) con enlaces a redes sociales (6 y 7)
+
+![Sitio 2](./Imagenes/imagenCodexconref5.png)
+
+
+## Navegación simple por sitio
 ### Sitio 2 — Codex
 ![Sitio 2](./screenshots/sitio2.png)
 ![Sitio 2](./Imagenes/imagencodex.png)
