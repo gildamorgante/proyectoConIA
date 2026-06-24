@@ -66,6 +66,9 @@ The landing page MUST include all of the following sections, in this exact order
 
 ## Capturas de Pantalla
 
+### Sitio principal
+![Sitio 1](./Imagenes/imagenPrincipal.png)
+
 ### Sitio 1 — Claude
 ![Sitio 1](./Imagenes/imagenclaude.png)
 ![Sitio 1](./Imagenes/imagenclaude2.png)
