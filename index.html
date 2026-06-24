@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PFO2 — Gilda Morgante</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #09090f;
+      --surface:   #12121e;
+      --border:    rgba(255,255,255,0.07);
+      --accent1:   #7b5ea7;   /* violet */
+      --accent2:   #e05aac;   /* magenta */
+      --accent3:   #4fd1c5;   /* teal */
+      --text:      #f0eeff;
+      --muted:     #7b7a99;
+      --card-bg:   #16162a;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Space Grotesk', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+      overflow-x: hidden;
+    }
+
+    /* ── ambient glow blobs ── */
+    body::before, body::after {
+      content: '';
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(120px);
+      opacity: 0.18;
+      pointer-events: none;
+      z-index: 0;
+    }
+    body::before {
+      width: 520px; height: 520px;
+      background: var(--accent1);
+      top: -120px; left: -120px;
+    }
+    body::after {
+      width: 420px; height: 420px;
+      background: var(--accent2);
+      bottom: -100px; right: -80px;
+    }
+
+    .wrapper {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 860px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 48px;
+    }
+
+    /* ── header pill ── */
+    .header {
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent3);
+      border: 1px solid rgba(79,209,197,0.3);
+      border-radius: 100px;
+      padding: 6px 18px;
+      margin-bottom: 24px;
+    }
+
+    .header h1 {
+      font-size: clamp(2rem, 6vw, 3.6rem);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      background: linear-gradient(135deg, #fff 30%, var(--accent1) 70%, var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .header .sub {
+      margin-top: 14px;
+      font-size: 1rem;
+      color: var(--muted);
+      font-weight: 400;
+      letter-spacing: 0.01em;
+    }
+
+    /* ── divider ── */
+    .divider {
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--border) 30%, var(--border) 70%, transparent);
+    }
+
+    /* ── cards grid ── */
+    .cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      width: 100%;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 36px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(255,255,255,0.15);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    }
+
+    /* per-card accent glow */
+    .card::before {
+      content: '';
+      position: absolute;
+      top: -60px; left: -60px;
+      width: 180px; height: 180px;
+      border-radius: 50%;
+      filter: blur(60px);
+      opacity: 0.22;
+      pointer-events: none;
+      transition: opacity 0.3s;
+    }
+    .card:hover::before { opacity: 0.38; }
+
+    .card-codex::before  { background: #10b981; } /* emerald for Codex/OpenAI */
+    .card-claude::before { background: var(--accent2); }
+
+    /* agent chip */
+    .agent-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 5px 14px 5px 10px;
+      border-radius: 100px;
+      width: fit-content;
+      font-weight: 700;
+    }
+
+    .chip-codex {
+      background: rgba(16,185,129,0.12);
+      color: #34d399;
+      border: 1px solid rgba(16,185,129,0.25);
+    }
+    .chip-claude {
+      background: rgba(224,90,172,0.12);
+      color: #f472b6;
+      border: 1px solid rgba(224,90,172,0.25);
+    }
+
+    .chip-dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+    .chip-codex  .chip-dot { background: #34d399; }
+    .chip-claude .chip-dot { background: #f472b6; }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%       { opacity: 0.5; transform: scale(0.7); }
+    }
+
+    .card h2 {
+      font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+      font-weight: 600;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+
+    .card p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.6;
+      flex: 1;
+    }
+
+    /* model label */
+    .model-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+    }
+    .model-label span {
+      color: var(--text);
+      opacity: 0.7;
+    }
+
+    /* CTA button */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 28px;
+      border-radius: 12px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: opacity 0.2s, transform 0.2s, box-shadow 0.2s;
+      width: 100%;
+      text-align: center;
+    }
+
+    .btn:hover  { opacity: 0.88; transform: translateY(-2px); }
+    .btn:active { transform: translateY(0); }
+
+    .btn-codex {
+      background: linear-gradient(135deg, #059669, #10b981);
+      color: #fff;
+      box-shadow: 0 4px 20px rgba(16,185,129,0.3);
+    }
+    .btn-codex:hover { box-shadow: 0 8px 30px rgba(16,185,129,0.45); }
+
+    .btn-claude {
+      background: linear-gradient(135deg, var(--accent1), var(--accent2));
+      color: #fff;
+      box-shadow: 0 4px 20px rgba(224,90,172,0.3);
+    }
+    .btn-claude:hover { box-shadow: 0 8px 30px rgba(224,90,172,0.45); }
+
+    /* arrow icon */
+    .btn-icon { font-size: 1rem; transition: transform 0.2s; }
+    .btn:hover .btn-icon { transform: translateX(4px); }
+
+    /* ── prompt link ── */
+    .prompt-link-wrap {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+    }
+
+    .prompt-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 28px;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-family: 'Space Mono', monospace;
+      letter-spacing: 0.04em;
+      transition: border-color 0.2s, color 0.2s, background 0.2s;
+    }
+    .prompt-link:hover {
+      border-color: rgba(255,255,255,0.2);
+      color: var(--text);
+      background: rgba(255,255,255,0.04);
+    }
+    .prompt-link-icon { font-size: 1rem; }
+
+    /* ── footer ── */
+    .footer {
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-align: center;
+      opacity: 0.6;
+    }
+
+    /* ── responsive ── */
+    @media (max-width: 600px) {
+      .cards { grid-template-columns: 1fr; }
+      .card  { padding: 28px 24px; }
+      .header h1 { font-size: 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="wrapper">
+
+    <!-- HEADER -->
+    <header class="header">
+      <div class="badge">PFO2 &mdash; Entrega Individual</div>
+      <h1>Gilda Morgante</h1>
+      <p class="sub">Comparativa de agentes de desarrollo de software · Landing Page</p>
+    </header>
+
+    <div class="divider"></div>
+
+    <!-- CARDS -->
+    <section class="cards">
+
+      <!-- Codex -->
+      <div class="card card-codex">
+        <div class="agent-chip chip-codex">
+          <span class="chip-dot"></span>
+          Agente 01
+        </div>
+        <h2>Landing Page generada con Codex</h2>
+        <p>Resultado autónomo producido por Codex de OpenAI GPT-5.5 a partir del prompt de alta precisión diseñado para esta entrega.</p>
+        <div class="model-label">Modelo: <span></span></div>
+        <a href="./agenteCodex/index.html" class="btn btn-codex">
+          Acceder <span class="btn-icon">→</span>
+        </a>
+      </div>
+
+      <!-- Claude -->
+      <div class="card card-claude">
+        <div class="agent-chip chip-claude">
+          <span class="chip-dot"></span>
+          Agente 02
+        </div>
+        <h2>Landing Page generada con Claude</h2>
+        <p>Resultado autónomo producido por Claude Code de Anthropic Sonnet 4.6 a partir del mismo prompt utilizado en el agente anterior.</p>
+        <div class="model-label">Modelo: <span></span></div>
+        <a href="./agenteClaude/index.html" class="btn btn-claude">
+          Acceder <span class="btn-icon">→</span>
+        </a>
+      </div>
+
+    </section>
+
+    <!-- PROMPT LINK -->
+    <div class="prompt-link-wrap">
+      <a href="./prompt.txt" class="prompt-link">
+        <span class="prompt-link-icon">📄</span>
+        Ver prompt utilizado
+      </a>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      © 2025 Gilda Morgante &mdash; Todos los derechos reservados
+    </footer>
+
+  </div>
+
+</body>
+</html>
