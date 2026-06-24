@@ -13,7 +13,7 @@ markdown# Nombre del Proyecto
 
 ## Deploy
 
-[Ver sitio en Vercel](https://tu-proyecto.vercel.app)
+[Ver sitio en Vercel]
 
 ---
 
@@ -75,3 +75,8 @@ The landing page MUST include all of the following sections, in this exact order
 
 ### Sitio 2 — Codex
 ![Sitio 2](./screenshots/sitio2.png)
+![Sitio 2](./Imagenes/imagencodex.png)
+![Sitio 2](./Imagenes/imagencodex1.png)
+![Sitio 2](./Imagenes/imagencodex2.png)
+![Sitio 2](./Imagenes/imagencodex3.png)
+![Sitio 2](./Imagenes/imagencodex4.png)
